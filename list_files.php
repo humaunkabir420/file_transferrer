@@ -85,6 +85,14 @@ if (isset($_GET['msg'])) {
         tr:hover {
             background-color: #f5f5f5;
         }
+        .filename {
+            display: inline-block;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+        }
         .file-link {
             color: #008CBA;
             text-decoration: none;
@@ -160,8 +168,16 @@ if (isset($_GET['msg'])) {
                 <tbody>
                     <?php foreach ($files as $file): ?>
                         <tr>
-                            <td><?= htmlspecialchars($file['original_name']) ?></td>
-                            <td><?= htmlspecialchars($file['name']) ?></td>
+                            <td>
+                                <span class="filename" title="<?= htmlspecialchars($file['original_name']) ?>">
+                                    <?= htmlspecialchars($file['original_name']) ?>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="filename" title="<?= htmlspecialchars($file['name']) ?>">
+                                    <?= htmlspecialchars($file['name']) ?>
+                                </span>
+                            </td>
                             <td><?= number_format($file['size'] / 1024, 2) ?> KB</td>
                             <td><?= $file['date'] ?></td>
                             <td class="file-actions">

@@ -2,7 +2,7 @@
 // Configuration for file upload system
 
 // Maximum file size in bytes (10MB)
-define('MAX_FILE_SIZE', 10 * 1024 * 1024);
+define('MAX_FILE_SIZE', 1024 * 1024 * 1024);
 
 // Allowed file extensions
 define('ALLOWED_EXTENSIONS', serialize(array(
